@@ -1,0 +1,11 @@
+- job:
+    name: messageoftheday-node-identity-probe
+    parent: base
+    description: Read-only observation of the ephemeral Zuul node identity.
+    run: playbooks/zuul-node-identity-probe.yaml
+    timeout: 300
+
+- project:
+    check:
+      jobs:
+        - messageoftheday-node-identity-probe

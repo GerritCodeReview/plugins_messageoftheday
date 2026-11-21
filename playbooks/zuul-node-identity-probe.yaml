@@ -1,0 +1,15 @@
+- name: Observe the ephemeral Zuul node identity
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Read metadata and test effective permissions
+      ansible.builtin.command:
+        argv:
+          - python3
+          - "{{ ansible_user_dir }}/{{ zuul.project.src_dir }}/tools/zuul_node_probe.py"
+      register: node_probe
+      changed_when: false
+
+    - name: Show sanitized probe result
+      ansible.builtin.debug:
+        var: node_probe.stdout_lines
